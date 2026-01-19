@@ -1,6 +1,6 @@
 /**
  * ESLint configuration
- * Location: templates/eslint.config.js
+ * Location: templates/eslint.config.cjs
  */
 module.exports = {
   root: true,
