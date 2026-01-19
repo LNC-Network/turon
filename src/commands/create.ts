@@ -47,8 +47,8 @@ export async function create(projectName?: string, options?: CreateOptions) {
     console.log(chalk.bold(`\n> Creating ${chosenName}`));
     console.log(
       chalk.gray(
-        `  • Framework: ${framework}  • Variant: ${variant}  • Template: ${(options?.template || "standard").toLowerCase()}  • Test: ${testing || "none"}  • Linter: ${linter || "none"}`
-      )
+        `  • Framework: ${framework}  • Variant: ${variant}  • Template: ${(options?.template || "standard").toLowerCase()}  • Test: ${testing || "none"}  • Linter: ${linter || "none"}`,
+      ),
     );
 
     // Determine template path. templates are organized as templates/<framework>/<ts|js>/<template>
@@ -56,7 +56,7 @@ export async function create(projectName?: string, options?: CreateOptions) {
     const templateChoice = (options?.template || "standard").toLowerCase();
     const allowedTemplates = ["minimal", "standard", "advanced"] as const;
     const resolvedTemplate = (allowedTemplates as readonly string[]).includes(
-      templateChoice
+      templateChoice,
     )
       ? templateChoice
       : "standard";
@@ -80,8 +80,8 @@ export async function create(projectName?: string, options?: CreateOptions) {
     const rootTemplates = resolve(__dirname, "../../templates");
 
     if (linter === "eslint") {
-      const srcEslint = resolve(rootTemplates, "eslint.config.js");
-      const destEslint = resolve(destination, "eslint.config.js");
+      const srcEslint = resolve(rootTemplates, "eslint.config.cjs");
+      const destEslint = resolve(destination, "eslint.config.cjs");
       if (existsSync(srcEslint) && !existsSync(destEslint)) {
         copySync(srcEslint, destEslint, {
           overwrite: false,
@@ -135,7 +135,7 @@ export async function create(projectName?: string, options?: CreateOptions) {
     const message = err instanceof Error ? err.message : String(err);
     console.error(
       chalk.red("\n✖ Failed to create project:"),
-      chalk.dim(message)
+      chalk.dim(message),
     );
     process.exitCode = 1;
   }
