@@ -33,6 +33,7 @@ export async function create(projectName?: string, options?: CreateOptions) {
     }
     const framework = (config as any).Framework as string;
     const variant = (config as any).Variant as string; // 'typescript' | 'javascript'
+    const realtime = (config as any).Realtime as string; // none | websockets | socket.io | webrtc
     const testing = ((config as any).Testing as string | undefined) || "none";
     // Map picker boolean to linter name; keep undefined when not selected
     const linter = ((): string | undefined => {
@@ -47,12 +48,13 @@ export async function create(projectName?: string, options?: CreateOptions) {
     console.log(chalk.bold(`\n> Creating ${chosenName}`));
     console.log(
       chalk.gray(
-        `  • Framework: ${framework}  • Variant: ${variant}  • Template: ${(options?.template || "standard").toLowerCase()}  • Test: ${testing || "none"}  • Linter: ${linter || "none"}`,
+        `  • Framework: ${framework}  • Variant: ${variant}  • Template: ${(options?.template || "standard").toLowerCase()}  • Realtime: ${realtime}  • Test: ${testing || "none"}  • Linter: ${linter || "none"}`,
       ),
     );
 
-    // Determine template path. templates are organized as templates/<framework>/<ts|js>/<template>
+    // Determine template path. templates are organized as templates/<framework>/<ts|js>/<realtime>/<template>
     const variantDir = variant === "typescript" ? "ts" : "js";
+    const realtimeDir = realtime === "none" ? "no-ws" : realtime;
     const templateChoice = (options?.template || "standard").toLowerCase();
     const allowedTemplates = ["minimal", "standard", "advanced"] as const;
     const resolvedTemplate = (allowedTemplates as readonly string[]).includes(
@@ -60,7 +62,7 @@ export async function create(projectName?: string, options?: CreateOptions) {
     )
       ? templateChoice
       : "standard";
-    const templatePath = `${framework}/${variantDir}/${resolvedTemplate}`;
+    const templatePath = `${framework}/${variantDir}/${realtimeDir}/${resolvedTemplate}`;
 
     const destination = resolve(process.cwd(), chosenName);
 
