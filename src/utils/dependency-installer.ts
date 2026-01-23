@@ -7,6 +7,7 @@ import ora from "ora";
 type Options = {
   variant: string; // 'typescript' | 'javascript'
   framework: string;
+  realtime: "none" | "websockets" | "socket.io" | "webrtc";
   testing: string | undefined;
   orm: string | undefined;
   linter: string | undefined;
@@ -40,6 +41,19 @@ export async function installDependencies(dest: string, opts: Options) {
     if (opts.variant !== "javascript") devDeps.push("@types/fastify");
   }
 
+  switch (opts.realtime) {
+    case "none":
+      break;
+    case "websockets":
+      deps.push("ws");
+      break;
+    case "socket.io":
+      deps.push("socket.io");
+      break;
+    case "webrtc":
+      break;
+  }
+
   // Testing
   if (opts.testing === "jest") {
     devDeps.push("jest");
@@ -69,7 +83,7 @@ export async function installDependencies(dest: string, opts: Options) {
     if (opts.variant === "typescript")
       devDeps.push(
         "@typescript-eslint/parser",
-        "@typescript-eslint/eslint-plugin"
+        "@typescript-eslint/eslint-plugin",
       );
   }
 
@@ -123,7 +137,7 @@ export async function installDependencies(dest: string, opts: Options) {
 
 export function updatePackageJson(
   dest: string,
-  pkgUpdates: Record<string, unknown>
+  pkgUpdates: Record<string, unknown>,
 ) {
   const pkgPath = join(dest, "package.json");
   let pkg = {
@@ -141,8 +155,8 @@ export function updatePackageJson(
     } catch (err) {
       console.warn(
         chalk.yellow(
-          "Could not parse template package.json, creating a new one"
-        )
+          "Could not parse template package.json, creating a new one",
+        ),
       );
     }
   }

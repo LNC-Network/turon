@@ -33,7 +33,11 @@ export async function create(projectName?: string, options?: CreateOptions) {
     }
     const framework = (config as any).Framework as string;
     const variant = (config as any).Variant as string; // 'typescript' | 'javascript'
-    const realtime = (config as any).Realtime as string; // none | websockets | socket.io | webrtc
+    const realtime = (config as any).Realtime as
+      | "none"
+      | "websockets"
+      | "socket.io"
+      | "webrtc";
     const testing = ((config as any).Testing as string | undefined) || "none";
     // Map picker boolean to linter name; keep undefined when not selected
     const linter = ((): string | undefined => {
@@ -123,6 +127,7 @@ export async function create(projectName?: string, options?: CreateOptions) {
     await installDependencies(destination, {
       variant,
       framework,
+      realtime,
       testing,
       orm,
       linter,
