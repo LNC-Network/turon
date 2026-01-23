@@ -1,5 +1,5 @@
 {
-  "name": "express-ts-standard",
+  "name": "express-ts-socketio-standard",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,4 +9,3 @@
     "dev": "node --loader ts-node/esm src/index.ts"
   }
 }
-
