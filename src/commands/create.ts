@@ -36,8 +36,7 @@ export async function create(projectName?: string, options?: CreateOptions) {
     const realtime = (config as any).Realtime as
       | "none"
       | "websockets"
-      | "socket.io"
-      | "webrtc";
+      | "socket.io";
     const testing = ((config as any).Testing as string | undefined) || "none";
     // Map picker boolean to linter name; keep undefined when not selected
     const linter = ((): string | undefined => {

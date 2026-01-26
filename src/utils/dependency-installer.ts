@@ -7,7 +7,7 @@ import ora from "ora";
 type Options = {
   variant: string; // 'typescript' | 'javascript'
   framework: string;
-  realtime: "none" | "websockets" | "socket.io" | "webrtc";
+  realtime: "none" | "websockets" | "socket.io";
   testing: string | undefined;
   orm: string | undefined;
   linter: string | undefined;
@@ -49,8 +49,6 @@ export async function installDependencies(dest: string, opts: Options) {
       break;
     case "socket.io":
       deps.push("socket.io");
-      break;
-    case "webrtc":
       break;
   }
 

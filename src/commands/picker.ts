@@ -39,12 +39,11 @@ export async function runPicker(name?: string) {
     {
       type: "select",
       name: "Realtime",
-      message: chalk.white("Select a realtime communication option:"),
+      message: chalk.green("Select a realtime communication option:"),
       choices: [
         { title: chalk.grey("None"), value: "none" },
         { title: chalk.white("Websockets"), value: "websockets" },
         { title: chalk.green("Socket.io"), value: "socket.io" },
-        { title: chalk.red("WebRTC"), value: "webrtc" },
       ],
     },
     {
