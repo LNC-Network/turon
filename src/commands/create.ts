@@ -86,8 +86,10 @@ export async function create(projectName?: string, options?: CreateOptions) {
     const rootTemplates = resolve(__dirname, "../../templates");
 
     if (linter === "eslint") {
-      const srcEslint = resolve(rootTemplates, "eslint.config.cjs");
-      const destEslint = resolve(destination, "eslint.config.cjs");
+      const eslintFile =
+        variant === "javascript" ? "eslint.config.js" : "eslint.config.ts";
+      const srcEslint = resolve(rootTemplates, eslintFile);
+      const destEslint = resolve(destination, "eslint.config.js");
       if (existsSync(srcEslint) && !existsSync(destEslint)) {
         copySync(srcEslint, destEslint, {
           overwrite: false,

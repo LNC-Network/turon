@@ -79,12 +79,10 @@ export async function installDependencies(dest: string, opts: Options) {
 
   // Linting
   if (opts.linter === "eslint") {
-    devDeps.push("eslint");
-    if (opts.variant === "typescript")
-      devDeps.push(
-        "@typescript-eslint/parser",
-        "@typescript-eslint/eslint-plugin",
-      );
+    devDeps.push("eslint", "@eslint/js", "globals");
+    if (opts.variant === "typescript") {
+      devDeps.push("typescript-eslint");
+    }
   }
 
   if (opts.linter === "biome") {
